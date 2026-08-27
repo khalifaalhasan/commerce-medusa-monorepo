@@ -1,7 +1,9 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
+  "globalEnv": ["IMPORTANT_GLOBAL_VARIABLE"],
   "tasks": {
     "build": {
+    "env": ["MY_API_URL", "MY_API_KEY"],
       "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
