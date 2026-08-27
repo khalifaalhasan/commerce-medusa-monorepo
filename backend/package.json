@@ -16,9 +16,12 @@
     "build": "medusa build && node src/scripts/postBuild.js",
     "seed": "medusa exec ./src/scripts/seed.ts",
     "ib": "init-backend",
-    "start": "init-backend && cd .medusa/server && medusa start --verbose",
-    "dev": "medusa develop",
-    "email:dev": "email dev --dir=./src/modules/email-notifications/templates --port=3002"
+    "start": "init-backend && cd .medusa/server && medusa start --port 5000 --verbose",
+    "dev": "medusa develop --port 5000",
+    "email:dev": "email dev --dir=./src/modules/email-notifications/templates --port=3002",
+    "db:migrate": "medusa db:migrate",
+    "check-types": "tsc --noEmit"
+
   },
   "dependencies": {
     "@medusajs/admin-sdk": "2.17.2",
@@ -34,6 +37,7 @@
     "@react-email/components": "^1.0.1",
     "@rokmohar/medusa-plugin-meilisearch": "1.4.3",
     "medusajs-launch-utils": "0.0.19",
+    "pg": "^8.23.0",
     "resend": "4.0.1"
   },
   "devDependencies": {

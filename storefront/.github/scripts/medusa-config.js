@@ -15,7 +15,7 @@ const ADMIN_CORS = `${
 const STORE_CORS = `${
   process.env.STORE_CORS?.length
     ? `${process.env.STORE_CORS},`
-    : "http://localhost:8000,"
+    : "http://localhost:8888,"
 }https://docs.medusajs.com,https://medusa-docs-v2-git-docs-v2-medusajs.vercel.app,https://medusa-resources-git-docs-v2-medusajs.vercel.app`
 
 const DATABASE_URL =
@@ -60,8 +60,8 @@ export default defineConfig({
     },
   ],
   admin: {
-    backendUrl: "http://localhost:9000",
-  },
+  backendUrl: process.env.MEDUSA_BACKEND_URL || "http://localhost:5000",
+},
   projectConfig: {
     databaseUrl: DATABASE_URL,
     http: {

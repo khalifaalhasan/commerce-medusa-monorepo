@@ -10,13 +10,14 @@
   "scripts": {
     "wait": "await-backend",
     "launcher": "launch-storefront",
-    "dev": "npm run wait && npm run launcher dev",
+    "dev": "PORT=8888 npm run wait && PORT=8888 npm run launcher dev",
     "build": "npm run wait && npm run launcher build",
     "start": "npm run launcher start",
     "build:next": "next build",
     "lint": "next lint",
     "analyze": "ANALYZE=true next build",
-    "test-e2e": "playwright test e2e"
+    "test-e2e": "playwright test e2e",
+    "check-types": "tsc --noEmit"
   },
   "dependencies": {
     "@headlessui/react": "^1.6.1",

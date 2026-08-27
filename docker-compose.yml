@@ -3,7 +3,7 @@
 #
 # Usage:
 #   docker compose up -d
-#   cd backend && pnpm ib && pnpm dev        # backend on localhost:9000
+#   cd backend && pnpm ib && pnpm dev        # backend on localhost:5000
 #   cd storefront && pnpm dev                # storefront on localhost:8000
 #
 # The commented-out S3_* / MEILISEARCH_* values in backend/.env.template match
@@ -21,7 +21,7 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: medusa
     ports:
-      - "5432:5432"
+      - "${DB_PORT}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -68,7 +68,7 @@ services:
 
   # S3-compatible object storage, stands in for a Railway bucket locally.
   # API on localhost:9004, web console on localhost:9005 (login: medusa / supersecret).
-  # Ports are remapped because the Medusa backend already uses 9000.
+  # Ports are remapped to keep the local MinIO API off the backend port.
   minio:
     image: minio/minio:RELEASE.2025-09-07T16-13-09Z
     restart: unless-stopped
